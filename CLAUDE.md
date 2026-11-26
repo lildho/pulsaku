@@ -63,7 +63,17 @@ Next.js App Router + TypeScript, Tailwind, Prisma + PostgreSQL 14+ lokal (tanpa 
 - Cek Postgres lokal: `"C:\Program Files\PostgreSQL\14\bin\pg_isready.exe" -h localhost -p 5432`.
 
 ## Catatan teknis
-- Next.js 16.4 dengan `cacheComponents` dan `partialPrefetching` aktif (default scaffold). API-nya berbeda dari Next versi lama: baca docs di `node_modules/next/dist/docs/` sebelum memakai API Next (lihat AGENTS.md). Middleware di Next 16 bernama `proxy`.
+- Next.js 16.4. API-nya berbeda dari Next versi lama: baca docs di `node_modules/next/dist/docs/` sebelum memakai API Next (lihat AGENTS.md). Middleware di Next 16 bernama `proxy` (`src/proxy.ts`).
+- `cacheComponents` dan `partialPrefetching` sengaja dimatikan di `next.config.ts`: semua halaman per-user dan harus cek ulang sesi ke database setiap request (FR-USR-02). Jangan dinyalakan lagi tanpa diskusi.
+
+## Auth (Fase 2)
+- `src/lib/session-token.ts`: sign/verify JWT (jose, HS256, 7 hari) berisi `userId` dan `role`. Dipakai proxy dan server.
+- `src/lib/session.ts`: set/baca/hapus cookie `pulsaku_session`.
+- `src/lib/auth.ts` (DAL): `getCurrentUser()` membaca user dari DB tiap request (dibungkus React `cache`). Role dari DB, bukan dari token. Setiap layout, page, Server Action, dan Route Handler wajib memanggil `requireCustomer()` atau `requireAdmin()`.
+- Token sah tapi akun hilang atau nonaktif: DAL redirect ke Route Handler `/keluar` yang menghapus cookie. Tanpa ini terjadi loop redirect, karena proxy hanya memeriksa token.
+- `src/proxy.ts` hanya redirect optimistik. Daftar prefix route pelanggan ada di sana; tambahkan prefix baru saat membuat halaman pelanggan baru.
+- Server Action auth di `src/app/(auth)/actions.ts`, dipakai form lewat `useActionState`. Pola state form: `{ message?, errors?, values? }`.
+- CSS `material-symbols` diimpor di `globals.css` dalam `layer(components)` supaya utilitas ukuran Tailwind (`text-[20px]`) bisa menimpa ukuran default 24px.
 - Tailwind v4: token desain ada di `@theme` pada `src/app/globals.css`, bukan `tailwind.config`. Skala radius default v4 sudah sama dengan mockup Stitch (`rounded-lg` 8px, `rounded-xl` 12px). Utilitas tambahan: `card`, `tnum`, `icon-filled`, `font-<token>`.
 - Ikon: Material Symbols Outlined dari paket npm `material-symbols` (self-host), dipakai dengan `<span className="material-symbols-outlined">nama_ikon</span>` seperti di mockup.
 - `@types/node` ^22 diperlukan oleh Vitest 5.

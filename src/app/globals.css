@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* In the components layer so Tailwind utilities (text-[20px], etc.) can override its 24px default. */
+@import "material-symbols/outlined.css" layer(components);
 
 /*
  * Design tokens. Names follow the Stitch export in design/ so classes in
