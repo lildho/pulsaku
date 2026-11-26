@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-bright": "#f8f9ff", "on-tertiary": "#ffffff", "error-container": "#ffdad6", "on-secondary-fixed": "#2a1700", "surface-container-low": "#eff4ff", "inverse-on-surface": "#eaf1ff", "background": "#f8f9ff", "surface-container-highest": "#d3e4fe", "on-secondary-container": "#684000", "primary-container": "#1d4ed8", "primary-fixed": "#dce1ff", "on-error-container": "#93000a", "on-primary-container": "#cad3ff", "outline": "#747686", "surface-tint": "#2151da", "surface-container": "#e5eeff", "on-primary": "#ffffff", "secondary": "#855300", "primary": "#0037b0", "on-surface": "#0b1c30", "on-surface-variant": "#434655", "on-tertiary-fixed": "#002113", "secondary-fixed": "#ffddb8", "inverse-surface": "#213145", "tertiary-fixed-dim": "#4edea3", "on-primary-fixed": "#001551", "surface-variant": "#d3e4fe", "surface-dim": "#cbdbf5", "error": "#ba1a1a", "surface-container-high": "#dce9ff", "on-tertiary-fixed-variant": "#005236", "inverse-primary": "#b7c4ff", "tertiary-container": "#006a48", "tertiary-fixed": "#6ffbbe", "on-background": "#0b1c30", "on-secondary": "#ffffff", "secondary-container": "#fea619", "on-tertiary-container": "#60eeb1", "on-secondary-fixed-variant": "#653e00", "secondary-fixed-dim": "#ffb95f", "on-primary-fixed-variant": "#0039b5", "surface-container-lowest": "#ffffff", "tertiary": "#004f35", "surface": "#f8f9ff", "primary-fixed-dim": "#b7c4ff", "on-error": "#ffffff", "outline-variant": "#c4c5d7" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-lg": "1.5rem", "space-md": "1rem", "gutter-mobile": "0.75rem", "margin": "1.5rem", "space-xl": "2rem", "gutter": "1rem", "margin-mobile": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem" }, "fontFamily": { "headline-md": ["Inter"], "label-sm": ["Inter"], "headline-sm": ["Inter"], "body-sm": ["Inter"], "display-lg": ["Inter"], "headline-lg": ["Inter"], "display-lg-mobile": ["Inter"], "label-lg": ["Inter"], "label-md": ["Inter"], "body-md": ["Inter"], "body-lg": ["Inter"] }, "fontSize": { "headline-md": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "display-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-lg": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "display-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "700" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }] } } } };</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col justify-between py-space-md"><div class="flex flex-col"><div class="px-space-md py-space-sm flex items-center gap-space-sm"><div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[24px]">bolt</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none">PulsaKu</span><span class="font-label-sm text-label-sm text-outline tracking-wider uppercase mt-space-xs">Admin Portal</span></div></div><div class="px-space-md mt-space-lg mb-space-xs"><span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Menu Utama</span></div><nav class="px-space-sm flex flex-col gap-space-xs" data-active-classes="bg-primary-container text-on-primary font-label-lg rounded-xl shadow-[0_4px_6px_-1px_rgba(29,78,216,0.08)]"><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span>Dashboard</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" data-path="produk" href="#"><span class="material-symbols-outlined text-[20px]">inventory_2</span><span>Produk</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" data-path="transaksi" href="#"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span>Transaksi</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" data-path="pengguna" href="#"><span class="material-symbols-outlined text-[20px]">group</span><span>Pengguna</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" data-path="metode-pembayaran" href="#"><span class="material-symbols-outlined text-[20px]">account_balance_wallet</span><span>Metode Pembayaran</span></a><a class="flex items-center gap-space-sm px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-150" data-path="laporan" href="#"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span>Laporan</span></a></nav></div><div class="px-space-md flex flex-col gap-space-sm"><div class="p-space-sm rounded-xl bg-surface-container-low flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-full bg-primary-container flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col min-w-0"><span class="font-label-md text-label-md text-on-surface truncate">Admin Utama</span><span class="font-label-sm text-label-sm text-outline truncate">Super Admin</span></div></div></div><a class="flex items-center justify-center gap-space-sm px-space-md py-space-sm rounded-xl font-label-md text-label-md text-error hover:bg-error-container transition-colors duration-150" data-path="logout" href="#"><span class="material-symbols-outlined text-[20px]">logout</span><span>Keluar</span></a></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-margin"><div class="flex items-center w-full max-w-md"><div class="relative w-full flex items-center"><span class="material-symbols-outlined absolute left-space-md text-outline text-[20px]">search</span><input class="w-full pl-11 pr-space-md py-space-xs rounded-xl bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none focus:bg-surface-container-lowest transition-all" placeholder="Cari transaksi, produk, atau pengguna..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="hidden lg:flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-surface-container-low"><span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-tertiary-container">Sistem Normal</span></div><button aria-label="Notifikasi" class="relative p-space-xs rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-secondary-container"></span></button><div class="h-6 w-[1px] bg-surface-container-highest"></div><div class="flex items-center gap-space-sm cursor-pointer"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><span class="material-symbols-outlined text-outline text-[18px]">expand_more</span></div></div></header><main class="relative pt-16 bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- Main Container -->
+<div class="w-full max-w-7xl mx-auto px-margin py-space-lg flex flex-col gap-space-lg">
+<!-- 1. Top Header & Breadcrumb -->
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<!-- Breadcrumb -->
+<nav aria-label="Breadcrumb" class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
+<span class="hover:text-primary transition-colors cursor-pointer">Admin</span>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<span class="hover:text-primary transition-colors cursor-pointer">Laporan</span>
+<span class="material-symbols-outlined text-[16px] text-outline">chevron_right</span>
+<span class="text-primary font-semibold">Laporan Penjualan</span>
+</nav>
+<!-- Page Title & Subtitle -->
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Laporan &amp; Analisis Penjualan</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pantau performa omset, tren pendapatan harian, dan volume penjualan produk pulsa serta paket data.</p>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-space-sm flex-wrap">
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-sm bg-surface-container-lowest text-on-surface font-label-lg text-label-lg rounded-xl shadow-[0_1px_3px_0_rgba(15,23,42,0.05),0_1px_2px_-1px_rgba(15,23,42,0.04)] hover:bg-surface-container-high transition-all active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[20px] text-tertiary-container">table_view</span>
+<span>Export CSV</span>
+</button>
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-sm bg-surface-container-lowest text-on-surface font-label-lg text-label-lg rounded-xl shadow-[0_1px_3px_0_rgba(15,23,42,0.05),0_1px_2px_-1px_rgba(15,23,42,0.04)] hover:bg-surface-container-high transition-all active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-[20px] text-error">picture_as_pdf</span>
+<span>Cetak PDF</span>
+</button>
+</div>
+</div>
+<!-- 2. Filter Bar (Card) -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-[0_1px_3px_0_rgba(15,23,42,0.05),0_1px_2px_-1px_rgba(15,23,42,0.04)]">
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-md">
+<!-- Filter Controls -->
+<div class="flex flex-col md:flex-row items-stretch md:items-center gap-space-md flex-1">
+<!-- Date Range Picker Simulation -->
+<div class="flex flex-col gap-1 min-w-[260px]">
+<label class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Rentang Tanggal</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-space-sm text-outline text-[20px] pointer-events-none">calendar_month</span>
+<input class="w-full pl-9 pr-space-md py-2.5 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm cursor-pointer hover:bg-surface-container-high focus:outline-none transition-colors" readonly="" type="text" value="20 Nov 2026 - 26 Nov 2026"/>
+<span class="material-symbols-outlined absolute right-space-sm text-outline text-[18px] pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Quick Presets -->
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Pilihan Cepat</label>
+<div class="flex items-center gap-space-xs bg-surface-container-low p-1 rounded-lg">
+<button class="px-space-sm py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" type="button">7 Hari</button>
+<button class="px-space-sm py-1.5 rounded-md bg-surface-container-lowest font-label-md text-label-md text-primary font-semibold shadow-sm transition-colors" type="button">Bulan Ini</button>
+<button class="px-space-sm py-1.5 rounded-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" type="button">Kuartal</button>
+</div>
+</div>
+<!-- Product Category Filter -->
+<div class="flex flex-col gap-1 min-w-[220px]">
+<label class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Kategori Produk</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-space-sm text-outline text-[20px] pointer-events-none">category</span>
+<select class="w-full pl-9 pr-8 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm appearance-none cursor-pointer focus:outline-none hover:bg-surface-container-high transition-colors">
+<option selected="">Semua Produk (Pulsa &amp; Data)</option>
+<option>Paket Data Internet</option>
+<option>Pulsa Reguler</option>
+<option>Paket Telepon &amp; SMS</option>
+<option>Masa Aktif</option>
+</select>
+<span class="material-symbols-outlined absolute right-space-sm text-outline text-[18px] pointer-events-none">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Filter Apply Button -->
+<div class="flex items-end self-end lg:self-auto">
+<button class="w-full lg:w-auto inline-flex items-center justify-center gap-space-xs px-space-lg py-2.5 bg-primary-container text-on-primary font-label-lg text-label-lg rounded-xl shadow-[0_4px_6px_-1px_rgba(29,78,216,0.16),0_2px_4px_-2px_rgba(29,78,216,0.08)] hover:brightness-110 active:scale-[0.98] transition-all" type="button">
+<span class="material-symbols-outlined text-[18px]">filter_alt</span>
+<span>Tampilkan</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 3. Summary Cards (3 KPI Tactile Cards) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- KPI 1: Total Revenue -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-[0_1px_3px_0_rgba(15,23,42,0.05),0_1px_2px_-1px_rgba(15,23,42,0.04)] relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Total Pendapatan</span>
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">payments</span>
+</div>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Rp 148.520.000</div>
+<div class="flex items-center gap-space-xs mt-space-xs">
+<span class="inline-flex items-center text-tertiary-container font-label-sm text-label-sm bg-surface-container-low px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px] mr-0.5">trending_up</span>
+              +12.8%
+            </span>
+<span class="font-body-sm text-body-sm text-outline">vs periode lalu</span>
+</div>
+</div>
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-primary/5 pointer-events-none"></div>
+</div>
+<!-- KPI 2: Successful Transactions -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-[0_1px_3px_0_rgba(15,23,42,0.05),0_1px_2px_-1px_rgba(15,23,42,0.04)] relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Transaksi Berhasil</span>
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[24px]">task_alt</span>
+</div>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">3.420 Transaksi</div>
+<div class="flex items-center gap-space-xs mt-space-xs">
+<span class="inline-flex items-center text-tertiary-container font-label-sm text-label-sm bg-surface-container-low px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px] mr-0.5">verified</span>
+              98.4% sukses
+            </span>
+<span class="font-body-sm text-body-sm text-outline">56 dibatalkan</span>
+</div>
+</div>
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-tertiary/5 pointer-events-none"></div>
+</div>
+<!-- KPI 3: Average Order Value (AOV) -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-[0_1px_3px_0_rgba(15,23,42,0.05),0_1px_2px_-1px_rgba(15,23,42,0.04)] relative overflow-hidden flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider">Rata-rata Nilai Transaksi</span>
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">query_stats</span>
+</div>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-surface font-bold tracking-tight">Rp 43.426</div>
+<div class="flex items-center gap-space-xs mt-space-xs">
+<span class="inline-flex items-center text-secondary font-label-sm text-label-sm bg-surface-container-low px-2 py-0.5 rounded-full">
+<span class="material-symbols-outlined text-[14px] mr-0.5">trending_up</span>
+              +4.2%
+            </span>
+<span class="font-body-sm text-body-sm text-outline">daya beli meningkat</span>
+</div>
+</div>
+<div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-secondary-container/10 pointer-events-none"></div>
+</div>
+</div>
+<!-- 4. Bar Chart: Daily Revenue Trend -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-lg shadow-[0_1px_3px_0_rgba(15,23,42,0.05),0_1px_2px_-1px_rgba(15,23,42,0.04)] flex flex-col gap-space-md">
+<!-- Chart Header & Legend -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-space-sm">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Tren Pendapatan Harian</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pendapatan per hari selama periode 20 Nov - 26 Nov 2026</p>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-sm bg-primary-container"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Paket Data</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-sm bg-secondary-container"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pulsa Reguler</span>
+</div>
+</div>
+</div>
+<!-- Chart Canvas Simulation -->
+<div class="relative w-full pt-8 pb-4">
+<!-- Peak Highlight Badge -->
+<div class="absolute top-0 right-[25%] -translate-x-1/2 flex items-center gap-1 bg-surface-container-lowest px-2.5 py-1 rounded-full shadow-[0_4px_6px_-1px_rgba(29,78,216,0.12)]">
+<span class="w-2 h-2 rounded-full bg-secondary-container animate-ping"></span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Puncak: 25 Nov (Rp 28.450.000)</span>
+</div>
+<!-- Chart Grid Lines & Bars Area -->
+<div class="relative h-64 flex flex-col justify-between">
+<!-- Horizontal Guide Lines with Y-Axis Labels -->
+<div class="flex items-center w-full">
+<span class="w-16 font-label-sm text-label-sm text-outline">Rp 30 Jt</span>
+<div class="flex-1 h-[1px] bg-surface-container-high"></div>
+</div>
+<div class="flex items-center w-full">
+<span class="w-16 font-label-sm text-label-sm text-outline">Rp 20 Jt</span>
+<div class="flex-1 h-[1px] bg-surface-container-high"></div>
+</div>
+<div class="flex items-center w-full">
+<span class="w-16 font-label-sm text-label-sm text-outline">Rp 10 Jt</span>
+<div class="flex-1 h-[1px] bg-surface-container-high"></div>
+</div>
+<div class="flex items-center w-full">
+<span class="w-16 font-label-sm text-label-sm text-outline">Rp 0</span>
+<div class="flex-1 h-[1px] bg-surface-container-highest"></div>
+</div>
+<!-- Vertical Stacked/Dual Bars Container -->
+<div class="absolute inset-0 left-16 flex items-end justify-around px-2 pointer-events-auto">
+<!-- Day 1: 20 Nov (Rp 16.200.000) -->
+<div class="group relative flex flex-col items-center h-full justify-end cursor-pointer">
+<!-- Tooltip Hover -->
+<div class="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-10 bg-on-surface text-surface font-label-sm text-label-sm px-2.5 py-1 rounded-md shadow-lg pointer-events-none whitespace-nowrap z-10">
+                20 Nov: Rp 16.200.000
+              </div>
+<div class="flex items-end gap-1">
+<div class="w-4 lg:w-7 bg-primary-container rounded-t-md transition-all group-hover:brightness-110" style="height: 104px;"></div>
+<div class="w-4 lg:w-7 bg-secondary-container rounded-t-md transition-all group-hover:brightness-110" style="height: 52px;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2">20 Nov</span>
+</div>
+<!-- Day 2: 21 Nov (Rp 18.900.000) -->
+<div class="group relative flex flex-col items-center h-full justify-end cursor-pointer">
+<div class="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-10 bg-on-surface text-surface font-label-sm text-label-sm px-2.5 py-1 rounded-md shadow-lg pointer-events-none whitespace-nowrap z-10">
+                21 Nov: Rp 18.900.000
+              </div>
+<div class="flex items-end gap-1">
+<div class="w-4 lg:w-7 bg-primary-container rounded-t-md transition-all group-hover:brightness-110" style="height: 122px;"></div>
+<div class="w-4 lg:w-7 bg-secondary-container rounded-t-md transition-all group-hover:brightness-110" style="height: 60px;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2">21 Nov</span>
+</div>
+<!-- Day 3: 22 Nov (Rp 14.300.000) -->
+<div class="group relative flex flex-col items-center h-full justify-end cursor-pointer">
+<div class="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-10 bg-on-surface text-surface font-label-sm text-label-sm px-2.5 py-1 rounded-md shadow-lg pointer-events-none whitespace-nowrap z-10">
+                22 Nov: Rp 14.300.000
+              </div>
+<div class="flex items-end gap-1">
+<div class="w-4 lg:w-7 bg-primary-container rounded-t-md transition-all group-hover:brightness-110" style="height: 90px;"></div>
+<div class="w-4 lg:w-7 bg-secondary-container rounded-t-md transition-all group-hover:brightness-110" style="height: 48px;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2">22 Nov</span>
+</div>
+<!-- Day 4: 23 Nov (Rp 21.650.000) -->
+<div class="group relative flex flex-col items-center h-full justify-end cursor-pointer">
+<div class="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-10 bg-on-surface text-surface font-label-sm text-label-sm px-2.5 py-1 rounded-md shadow-lg pointer-events-none whitespace-nowrap z-10">
+                23 Nov: Rp 21.650.000
+              </div>
+<div class="flex items-end gap-1">
+<div class="w-4 lg:w-7 bg-primary-container rounded-t-md transition-all group-hover:brightness-110" style="height: 140px;"></div>
+<div class="w-4 lg:w-7 bg-secondary-container rounded-t-md transition-all group-hover:brightness-110" style="height: 68px;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2">23 Nov</span>
+</div>
+<!-- Day 5: 24 Nov (Rp 23.400.000) -->
+<div class="group relative flex flex-col items-center h-full justify-end cursor-pointer">
+<div class="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-10 bg-on-surface text-surface font-label-sm text-label-sm px-2.5 py-1 rounded-md shadow-lg pointer-events-none whitespace-nowrap z-10">
+                24 Nov: Rp 23.400.000
+              </div>
+<div class="flex items-end gap-1">
+<div class="w-4 lg:w-7 bg-primary-container rounded-t-md transition-all group-hover:brightness-110" style="height: 152px;"></div>
+<div class="w-4 lg:w-7 bg-secondary-container rounded-t-md transition-all group-hover:brightness-110" style="height: 72px;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2">24 Nov</span>
+</div>
+<!-- Day 6: 25 Nov (PEAK: Rp 28.450.000) -->
+<div class="group relative flex flex-col items-center h-full justify-end cursor-pointer">
+<div class="opacity-100 absolute -top-10 bg-primary-container text-on-primary font-label-sm text-label-sm px-2.5 py-1 rounded-md shadow-md pointer-events-none whitespace-nowrap z-10 scale-105">
+                Rp 28.450.000
+              </div>
+<div class="flex items-end gap-1 p-1 bg-surface-container-high/40 rounded-t-lg">
+<div class="w-4 lg:w-7 bg-primary-container rounded-t-md transition-all group-hover:brightness-110 shadow-sm" style="height: 184px;"></div>
+<div class="w-4 lg:w-7 bg-secondary-container rounded-t-md transition-all group-hover:brightness-110 shadow-sm" style="height: 82px;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-primary font-bold mt-2">25 Nov</span>
+</div>
+<!-- Day 7: 26 Nov (Rp 25.620.000) -->
+<div class="group relative flex flex-col items-center h-full justify-end cursor-pointer">
+<div class="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-10 bg-on-surface text-surface font-label-sm text-label-sm px-2.5 py-1 rounded-md shadow-lg pointer-events-none whitespace-nowrap z-10">
+                26 Nov: Rp 25.620.000
+              </div>
+<div class="flex items-end gap-1">
+<div class="w-4 lg:w-7 bg-primary-container rounded-t-md transition-all group-hover:brightness-110" style="height: 168px;"></div>
+<div class="w-4 lg:w-7 bg-secondary-container rounded-t-md transition-all group-hover:brightness-110" style="height: 76px;"></div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-2">26 Nov</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 5. Sales per Product Table -->
+<div class="w-full bg-surface-container-lowest rounded-xl shadow-[0_1px_3px_0_rgba(15,23,42,0.05),0_1px_2px_-1px_rgba(15,23,42,0.04)] overflow-hidden flex flex-col">
+<!-- Table Header & Quick Search -->
+<div class="p-space-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-space-md border-b-0">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight">Penjualan per Produk</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Rincian pendapatan, unit terjual, dan kontribusi margin per paket</p>
+</div>
+<div class="relative w-full sm:w-72">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full pl-9 pr-3 py-2 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none focus:bg-surface-container-high transition-colors" placeholder="Cari nama produk / SKU..." type="text"/>
+</div>
+</div>
+<!-- Responsive Table View -->
+<div class="overflow-x-auto w-full">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-3 px-space-md w-12 text-center">
+<input class="rounded accent-primary-container cursor-pointer w-4 h-4" type="checkbox"/>
+</th>
+<th class="py-3 px-space-md">Produk</th>
+<th class="py-3 px-space-md">Kategori</th>
+<th class="py-3 px-space-md">Harga Satuan</th>
+<th class="py-3 px-space-md">Volume Terjual</th>
+<th class="py-3 px-space-md">Pendapatan</th>
+<th class="py-3 px-space-md">Margin / Laba</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 text-on-surface font-body-sm text-body-sm">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-md text-center">
+<input class="rounded accent-primary-container cursor-pointer w-4 h-4" type="checkbox"/>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center p-1.5 shrink-0 overflow-hidden">
+<img alt="Telkomsel" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKRl928oYh3sxEXKev6UiwTqRCV2y2jR71CFQSR5RxLH4IncmZqOVM1pXcjQEtc56vYxljE8jOOuZyQodoGD2BM7idfL_fYGcmdueZuS29FmAb6XZufS9lXT8heNXOB-mYR9Af_QXTZC3QWKCTIMGE0NzfzKrM59kTLwVq7oPMBzdqcMMGmnaxT4LEX6tsF4zz2e_SHPFmXtQiqvcv7mayPBquk8_FHZoz8O2gQDJV1jH0JuTyT_2fEA"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Telkomsel MAX 14 GB</span>
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span>SKU: TKM-MAX-14</span>
+<span>•</span>
+<span class="text-primary font-medium">Paket Data</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-medium">
+                  Internet Bulanan
+                </span>
+</td>
+<td class="py-space-md px-space-md font-medium">
+                Rp 50.000
+              </td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col gap-1 max-w-[140px]">
+<span class="font-semibold text-on-surface">842 Unit</span>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 82%;"></div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Rp 42.100.000</span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-semibold text-tertiary-container">Rp 1.515.600</span>
+<span class="text-outline font-label-sm text-label-sm">3.6% margin</span>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-md text-center">
+<input class="rounded accent-primary-container cursor-pointer w-4 h-4" type="checkbox"/>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center p-1.5 shrink-0 overflow-hidden">
+<img alt="Telkomsel" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKRl928oYh3sxEXKev6UiwTqRCV2y2jR71CFQSR5RxLH4IncmZqOVM1pXcjQEtc56vYxljE8jOOuZyQodoGD2BM7idfL_fYGcmdueZuS29FmAb6XZufS9lXT8heNXOB-mYR9Af_QXTZC3QWKCTIMGE0NzfzKrM59kTLwVq7oPMBzdqcMMGmnaxT4LEX6tsF4zz2e_SHPFmXtQiqvcv7mayPBquk8_FHZoz8O2gQDJV1jH0JuTyT_2fEA"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Pulsa Telkomsel Rp 100.000</span>
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span>SKU: TKM-PLS-100</span>
+<span>•</span>
+<span class="text-secondary font-medium">Pulsa Reguler</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-medium">
+                  Pulsa Reguler
+                </span>
+</td>
+<td class="py-space-md px-space-md font-medium">
+                Rp 99.500
+              </td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col gap-1 max-w-[140px]">
+<span class="font-semibold text-on-surface">364 Unit</span>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 58%;"></div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Rp 36.218.000</span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-semibold text-tertiary-container">Rp 1.092.000</span>
+<span class="text-outline font-label-sm text-label-sm">3.0% margin</span>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-md text-center">
+<input class="rounded accent-primary-container cursor-pointer w-4 h-4" type="checkbox"/>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center p-1.5 shrink-0 overflow-hidden">
+<img alt="Telkomsel" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKRl928oYh3sxEXKev6UiwTqRCV2y2jR71CFQSR5RxLH4IncmZqOVM1pXcjQEtc56vYxljE8jOOuZyQodoGD2BM7idfL_fYGcmdueZuS29FmAb6XZufS9lXT8heNXOB-mYR9Af_QXTZC3QWKCTIMGE0NzfzKrM59kTLwVq7oPMBzdqcMMGmnaxT4LEX6tsF4zz2e_SHPFmXtQiqvcv7mayPBquk8_FHZoz8O2gQDJV1jH0JuTyT_2fEA"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Telkomsel Combo Sakti 28 GB</span>
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span>SKU: TKM-CBS-28</span>
+<span>•</span>
+<span class="text-primary font-medium">Paket Data</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-medium">
+                  Combo Sakti
+                </span>
+</td>
+<td class="py-space-md px-space-md font-medium">
+                Rp 85.000
+              </td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col gap-1 max-w-[140px]">
+<span class="font-semibold text-on-surface">312 Unit</span>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 48%;"></div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Rp 26.520.000</span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-semibold text-tertiary-container">Rp 1.123.200</span>
+<span class="text-outline font-label-sm text-label-sm">4.2% margin</span>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-md text-center">
+<input class="rounded accent-primary-container cursor-pointer w-4 h-4" type="checkbox"/>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center p-1.5 shrink-0 overflow-hidden">
+<img alt="Telkomsel" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKRl928oYh3sxEXKev6UiwTqRCV2y2jR71CFQSR5RxLH4IncmZqOVM1pXcjQEtc56vYxljE8jOOuZyQodoGD2BM7idfL_fYGcmdueZuS29FmAb6XZufS9lXT8heNXOB-mYR9Af_QXTZC3QWKCTIMGE0NzfzKrM59kTLwVq7oPMBzdqcMMGmnaxT4LEX6tsF4zz2e_SHPFmXtQiqvcv7mayPBquk8_FHZoz8O2gQDJV1jH0JuTyT_2fEA"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Pulsa Telkomsel Rp 50.000</span>
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span>SKU: TKM-PLS-50</span>
+<span>•</span>
+<span class="text-secondary font-medium">Pulsa Reguler</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-medium">
+                  Pulsa Reguler
+                </span>
+</td>
+<td class="py-space-md px-space-md font-medium">
+                Rp 50.500
+              </td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col gap-1 max-w-[140px]">
+<span class="font-semibold text-on-surface">478 Unit</span>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 66%;"></div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Rp 24.139.000</span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-semibold text-tertiary-container">Rp 717.000</span>
+<span class="text-outline font-label-sm text-label-sm">2.9% margin</span>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-md text-center">
+<input class="rounded accent-primary-container cursor-pointer w-4 h-4" type="checkbox"/>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high flex items-center justify-center p-1.5 shrink-0 overflow-hidden">
+<img alt="Telkomsel" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKRl928oYh3sxEXKev6UiwTqRCV2y2jR71CFQSR5RxLH4IncmZqOVM1pXcjQEtc56vYxljE8jOOuZyQodoGD2BM7idfL_fYGcmdueZuS29FmAb6XZufS9lXT8heNXOB-mYR9Af_QXTZC3QWKCTIMGE0NzfzKrM59kTLwVq7oPMBzdqcMMGmnaxT4LEX6tsF4zz2e_SHPFmXtQiqvcv7mayPBquk8_FHZoz8O2gQDJV1jH0JuTyT_2fEA"/>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">Telkomsel Internet Harian 3 GB</span>
+<div class="flex items-center gap-space-xs text-outline font-label-sm text-label-sm">
+<span>SKU: TKM-HRN-3</span>
+<span>•</span>
+<span class="text-primary font-medium">Paket Data</span>
+</div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-medium">
+                  Harian &amp; Mingguan
+                </span>
+</td>
+<td class="py-space-md px-space-md font-medium">
+                Rp 15.000
+              </td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col gap-1 max-w-[140px]">
+<span class="font-semibold text-on-surface">542 Unit</span>
+<div class="w-full h-1.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 72%;"></div>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">Rp 8.130.000</span>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex flex-col">
+<span class="font-semibold text-tertiary-container">Rp 379.400</span>
+<span class="text-outline font-label-sm text-label-sm">4.6% margin</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Navigation -->
+<div class="p-space-md bg-surface-container-lowest flex flex-col sm:flex-row sm:items-center sm:justify-between gap-space-sm">
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+          Menampilkan <span class="font-semibold text-on-surface">1 - 5</span> dari <span class="font-semibold text-on-surface">48</span> produk
+        </span>
+<div class="flex items-center gap-space-xs">
+<button class="px-space-sm py-1.5 rounded-lg bg-surface-container-low text-on-surface-variant font-label-md text-label-md hover:bg-surface-container-high transition-colors disabled:opacity-40" disabled="" type="button">
+            Sebelumnya
+          </button>
+<button class="w-8 h-8 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-bold shadow-sm flex items-center justify-center" type="button">
+            1
+          </button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors flex items-center justify-center" type="button">
+            2
+          </button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors flex items-center justify-center" type="button">
+            3
+          </button>
+<span class="px-1 text-outline font-body-sm text-body-sm">...</span>
+<button class="w-8 h-8 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors flex items-center justify-center" type="button">
+            10
+          </button>
+<button class="px-space-sm py-1.5 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors" type="button">
+            Berikutnya
+          </button>
+</div>
+</div>
+</div>
+</div>
+</div></main></div></body></html>
