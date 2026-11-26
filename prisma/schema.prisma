@@ -1,0 +1,118 @@
+// Data model per PRD section 6. Connection URL lives in prisma.config.ts.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  PELANGGAN
+  ADMIN
+}
+
+enum ProductType {
+  PULSA
+  PAKET
+}
+
+enum TransactionStatus {
+  PENDING
+  PAID
+  FAILED
+  CANCELLED
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  name         String
+  email        String        @unique
+  passwordHash String
+  role         Role          @default(PELANGGAN)
+  isActive     Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  phoneNumbers PhoneNumber[]
+  transactions Transaction[]
+}
+
+model PhoneNumber {
+  id             Int             @id @default(autoincrement())
+  userId         Int
+  number         String          @unique
+  balance        Int             @default(0)
+  activeUntil    DateTime
+  createdAt      DateTime        @default(now())
+  user           User            @relation(fields: [userId], references: [id])
+  transactions   Transaction[]
+  activePackages ActivePackage[]
+
+  @@index([userId])
+}
+
+model ProductCategory {
+  id       Int       @id @default(autoincrement())
+  name     String    @unique
+  products Product[]
+}
+
+model Product {
+  id           Int             @id @default(autoincrement())
+  categoryId   Int
+  type         ProductType
+  name         String
+  nominal      Int?
+  quotaMb      Int?
+  validityDays Int
+  price        Int
+  isActive     Boolean         @default(true)
+  createdAt    DateTime        @default(now())
+  category     ProductCategory @relation(fields: [categoryId], references: [id])
+  transactions Transaction[]
+
+  @@index([type, isActive])
+}
+
+model PaymentMethod {
+  id           Int           @id @default(autoincrement())
+  name         String        @unique
+  isActive     Boolean       @default(true)
+  transactions Transaction[]
+}
+
+model Transaction {
+  id              Int               @id @default(autoincrement())
+  invoiceNo       String            @unique
+  userId          Int
+  phoneNumberId   Int
+  productId       Int
+  paymentMethodId Int?
+  amount          Int
+  status          TransactionStatus @default(PENDING)
+  createdAt       DateTime          @default(now())
+  paidAt          DateTime?
+  user            User              @relation(fields: [userId], references: [id])
+  phoneNumber     PhoneNumber       @relation(fields: [phoneNumberId], references: [id])
+  product         Product           @relation(fields: [productId], references: [id])
+  paymentMethod   PaymentMethod?    @relation(fields: [paymentMethodId], references: [id])
+  activePackage   ActivePackage?
+
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+}
+
+model ActivePackage {
+  id            Int         @id @default(autoincrement())
+  phoneNumberId Int
+  transactionId Int         @unique
+  quotaTotalMb  Int
+  quotaLeftMb   Int
+  activatedAt   DateTime
+  expiredAt     DateTime
+  phoneNumber   PhoneNumber @relation(fields: [phoneNumberId], references: [id])
+  transaction   Transaction @relation(fields: [transactionId], references: [id])
+
+  @@index([phoneNumberId, expiredAt])
+}

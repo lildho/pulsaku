@@ -56,7 +56,10 @@ Next.js App Router + TypeScript, Tailwind, Prisma + PostgreSQL 14+ lokal (tanpa 
 - `npm run lint`: ESLint.
 - `npm run typecheck`: `next typegen` lalu `tsc --noEmit`. Typegen wajib karena tipe global `LayoutProps`/`PageProps` dihasilkan Next.
 - `npm test`: semua test Vitest (`src/**/*.test.ts`). Satu file: `npx vitest run src/lib/money.test.ts`. Satu test: tambah `-t "nama test"`.
-- Migrate dan seed: diisi di Fase 1.
+- `npm run db:migrate` (`prisma migrate dev`): buat migrasi baru setelah mengubah skema. Prisma 7 tidak otomatis generate atau seed sesudahnya; jalankan `npm run db:generate` lalu `npm run db:seed` bila perlu.
+- `npm run db:deploy`: terapkan migrasi yang ada (dipakai di README setup).
+- `npm run db:seed`: `tsx prisma/seed.ts`, idempotent.
+- `npm run db:reset`: hapus semua data. Prisma menolak perintah ini dari AI agent tanpa persetujuan eksplisit user; minta izin dulu.
 - Cek Postgres lokal: `"C:\Program Files\PostgreSQL\14\bin\pg_isready.exe" -h localhost -p 5432`.
 
 ## Catatan teknis
@@ -64,3 +67,7 @@ Next.js App Router + TypeScript, Tailwind, Prisma + PostgreSQL 14+ lokal (tanpa 
 - Tailwind v4: token desain ada di `@theme` pada `src/app/globals.css`, bukan `tailwind.config`. Skala radius default v4 sudah sama dengan mockup Stitch (`rounded-lg` 8px, `rounded-xl` 12px). Utilitas tambahan: `card`, `tnum`, `icon-filled`, `font-<token>`.
 - Ikon: Material Symbols Outlined dari paket npm `material-symbols` (self-host), dipakai dengan `<span className="material-symbols-outlined">nama_ikon</span>` seperti di mockup.
 - `@types/node` ^22 diperlukan oleh Vitest 5.
+- Prisma 7.10.1 (tag `latest` di npm adalah 8.0.0-rc, jangan dipakai). Generator `prisma-client` menulis ke `src/generated/prisma` (gitignored, dibuat ulang lewat `postinstall`). Import: `import { prisma } from "@/lib/db"`, tipe/enum dari `@/generated/prisma/client`. URL database ada di `prisma.config.ts`, bukan di `schema.prisma`. Koneksi memakai driver adapter `@prisma/adapter-pg`.
+- `package.json` meng-override `effect` ke 3.22.5 untuk menutup advisory ReDoS di dependency CLI Prisma.
+- Seed: data master dibuat hanya jika belum ada; transaksi demo Budi hanya jika Budi belum punya transaksi. Transaksi PAID untuk paket punya ActivePackage; hanya paket 20 GB yang masih aktif.
+- Script ad-hoc yang memakai top-level await dengan tsx harus berekstensi `.mts`.
