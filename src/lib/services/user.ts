@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/db";
 import { Prisma, type Role } from "@/generated/prisma/client";
 import type { LoginInput, RegisterInput } from "@/lib/validation/auth";
+import type { ChangePasswordInput } from "@/lib/validation/profile";
 
 const BCRYPT_COST = 10;
 const NEW_NUMBER_ACTIVE_DAYS = 30;
@@ -75,4 +76,24 @@ export async function authenticate(input: LoginInput): Promise<AuthenticateResul
   if (!user || !passwordOk) return { ok: false, reason: "invalid" };
   if (!user.isActive) return { ok: false, reason: "inactive" };
   return { ok: true, userId: user.id, role: user.role };
+}
+
+/** FR-AUTH-04: users may change their own name. Email cannot be changed. */
+export async function updateName(userId: number, name: string): Promise<void> {
+  await prisma.user.update({ where: { id: userId }, data: { name } });
+}
+
+export type ChangePasswordResult = { ok: true } | { ok: false; field: "currentPassword"; message: string };
+
+/** FR-AUTH-04: changing the password requires the current one. */
+export async function changePassword(userId: number, input: ChangePasswordInput): Promise<ChangePasswordResult> {
+  const user = await prisma.user.findUniqueOrThrow({ where: { id: userId }, select: { passwordHash: true } });
+  if (!(await bcrypt.compare(input.currentPassword, user.passwordHash))) {
+    return { ok: false, field: "currentPassword", message: "Password lama salah" };
+  }
+  await prisma.user.update({
+    where: { id: userId },
+    data: { passwordHash: await bcrypt.hash(input.newPassword, BCRYPT_COST) },
+  });
+  return { ok: true };
 }

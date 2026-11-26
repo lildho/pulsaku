@@ -147,6 +147,18 @@
   box-shadow: var(--shadow-card);
 }
 
+/* Raised tile from the customer mockups (thick bottom border, soft shadow). */
+@utility card-raised {
+  border-radius: 0.75rem;
+  background-color: rgb(255 255 255 / 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 4px solid var(--color-surface-container-highest);
+  box-shadow:
+    0 10px 25px -5px rgb(11 28 48 / 0.08),
+    0 4px 10px -2px rgb(11 28 48 / 0.04),
+    inset 0 1px 0 rgb(255 255 255 / 0.9);
+}
+
 /* Tabular numbers for money and quota figures. */
 @utility tnum {
   font-variant-numeric: tabular-nums;

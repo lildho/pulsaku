@@ -81,3 +81,10 @@ Next.js App Router + TypeScript, Tailwind, Prisma + PostgreSQL 14+ lokal (tanpa 
 - `package.json` meng-override `effect` ke 3.22.5 untuk menutup advisory ReDoS di dependency CLI Prisma.
 - Seed: data master dibuat hanya jika belum ada; transaksi demo Budi hanya jika Budi belum punya transaksi. Transaksi PAID untuk paket punya ActivePackage; hanya paket 20 GB yang masih aktif.
 - Script ad-hoc yang memakai top-level await dengan tsx harus berekstensi `.mts`.
+
+## Pelanggan (Fase 3)
+- `src/lib/queries/customer.ts`: read model halaman pelanggan, selalu difilter `userId` dari sesi. `pickNumber` memilih nomor dari `?nomor=<id>`, jatuh ke nomor pertama jika id tidak sah atau bukan milik user. Tombol Isi Pulsa/Beli Paket membawa `?nomor=<id>`.
+- `src/lib/services/phone-number.ts`: `addPhoneNumber`, `deletePhoneNumber` (cek kepemilikan, transaksi, dan nomor terakhir dalam satu DB transaction dengan `FOR UPDATE`).
+- `src/lib/format.ts`: tanggal/jam WIB, `daysUntil`, `formatQuota` (MB ke GB), `percentLeft`, `initials`.
+- Komponen bersama: `ui/StatusBadge`, `ui/Modal` (native `<dialog>`, anak hanya dirender saat terbuka sehingga state form reset), `ui/EmptyState`. Utilitas `card-raised` untuk tile pelanggan.
+- Server Action profil di `src/app/(customer)/profil/actions.ts`, memakai pola state `{ ok?, message?, errors?, values? }` dan `revalidatePath("/", "layout")` agar navbar ikut diperbarui.
