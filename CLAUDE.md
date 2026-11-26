@@ -1,0 +1,66 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+# PulsaKu
+
+Website beli pulsa dan paket data prabayar (tugas ujian). Dua role: PELANGGAN dan ADMIN. Pembayaran disimulasikan, saldo dan kuota hanya angka di database.
+
+Baca PROJECT_BRIEF.md dan PRD.md sebelum mengubah kode. PRD.md adalah sumber kebenaran: jika kode dan PRD berbeda, perbarui PRD dulu, baru kode.
+
+## Status repo
+
+Belum ada kode aplikasi. Isi repo: PROJECT_BRIEF.md, PRD, dan design/. Pekerjaan dimulai dari Fase 0 (PRD bagian 10).
+
+## Stack
+Next.js App Router + TypeScript, Tailwind, Prisma + PostgreSQL 14+ lokal (tanpa Docker), Zod, jose + bcryptjs, Recharts, Vitest. Mutasi lewat Server Actions; export CSV lewat Route Handler.
+
+## Aturan
+- Semua teks UI dalam Bahasa Indonesia. Nama kode (variabel, fungsi, tabel) dalam Bahasa Inggris.
+- Tampilan harus mengikuti aset di design/. Lihat screenshot dan kode HTML di folder halaman terkait sebelum membuat UI.
+- Uang adalah Int rupiah. Format lewat src/lib/money.ts.
+- Logika bisnis ada di src/lib, bukan di komponen. Aturan PAID hanya boleh ada satu implementasi (src/lib/services/transaction.ts).
+- Cek role dan kepemilikan data di server pada setiap Server Action dan Route Handler.
+- Validasi input dengan Zod di server.
+- Jangan menambah fitur di luar PRD. Jika perlu, tanyakan dulu.
+- Kerjakan satu fase PRD per sesi. Jalankan lint, typecheck, dan test sebelum menyatakan fase selesai.
+
+## Arsitektur inti
+
+- `src/lib/services/transaction.ts` berisi `createTransaction`, `payTransaction`, `cancelTransaction`, `failTransaction`. Pembayaran pelanggan (checkout) dan tombol Konfirmasi admin memanggil `payTransaction` yang sama.
+- Idempotensi PAID: di dalam satu `prisma.$transaction`, `updateMany` dengan filter `status = PENDING`. Jika count 0, gagalkan dengan "Transaksi sudah diproses". Baru setelah itu terapkan efek:
+  - PULSA: `balance += nominal`; `activeUntil = max(now, activeUntil) + validityDays`.
+  - PAKET: buat ActivePackage baru (`quotaTotalMb = quotaLeftMb = quotaMb`, `expiredAt = now + validityDays`).
+- Transisi status hanya dari PENDING ke PAID, FAILED, atau CANCELLED. Ketiganya final.
+- `Transaction.amount` adalah salinan `product.price` saat transaksi dibuat. `paymentMethodId` nullable karena transaksi dibuat sebelum metode dipilih.
+- Nomor invoice `INV-YYYYMMDD-NNNN`: tanggal Asia/Jakarta, urut per hari, dibuat di dalam DB transaction, retry jika bentrok unik (`src/lib/invoice.ts`).
+- Nomor HP: normalisasi `+62`/`62` menjadi `0`; valid jika diawali `08`, 10 sampai 13 digit (`src/lib/phone.ts`).
+- Waktu disimpan UTC, ditampilkan Asia/Jakarta. Agregasi per hari (grafik, laporan) juga memakai hari Asia/Jakarta.
+- Sesi: cookie httpOnly bertanda tangan jose, sameSite lax, 7 hari. Setiap request harus menolak pengguna `isActive = false`, bukan hanya saat login.
+- Redirect role: pelanggan di `/admin/*` ke `/dashboard`; admin di halaman pelanggan ke `/admin`. Guard di middleware tidak cukup: tetap cek di server.
+- Pagination dan filter selalu server-side lewat query string.
+- Relasi tanpa cascade delete. Hapus produk, nomor, atau metode pembayaran yang sudah punya transaksi ditolak.
+- Skema Prisma lengkap ada di PRD bagian 6. Data seed (akun demo, produk, transaksi demo) ada di PRD bagian 7; seed harus idempotent.
+
+## Design
+
+- `design/<halaman>_pulsaku/` berisi `code.html` (Tailwind CDN + Stitch) dan `screen.png`. Halaman masuk, daftar, dan beli pulsa hanya punya `code.html`.
+- Pemetaan folder ke route: masuk=`/login`, daftar=`/register`, dashboard_pelanggan=`/dashboard`, beli_pulsa=`/beli-pulsa`, paket_data=`/paket-data`, checkout=`/checkout/[invoiceNo]`, pembayaran_berhasil=`/transaksi/[invoiceNo]`, riwayat_transaksi=`/riwayat`, profil_pelanggan=`/profil`, dashboard_admin=`/admin`, daftar_produk_admin=`/admin/produk`, formulir_produk_admin=`/admin/produk/baru` dan `/admin/produk/[id]/edit`, daftar_transaksi_admin=`/admin/transaksi`, daftar_pengguna_admin=`/admin/pengguna`, metode_pembayaran_admin=`/admin/metode-pembayaran`, laporan_penjualan_admin=`/admin/laporan`.
+- Token warna, tipografi, radius, dan shadow ada di `design/pulsaku_digital/DESIGN.md` dan `tailwind.config` di tiap `code.html`. Pindahkan token ke konfigurasi Tailwind proyek, jangan hardcode per komponen. Font: Inter lewat next/font.
+- Mockup memuat elemen di luar scope: badge/logo operator (Telkomsel, Indosat, dll.), promo, cashback, poin, biaya admin. Jangan dibuat. PRD menang jika mockup dan PRD berbeda. Jangan memakai nama, logo, atau identitas visual Telkomsel.
+
+## Perintah
+- `npm install`: install dependensi.
+- `npm run dev`: server pengembangan di http://localhost:3000.
+- `npm run build`: build produksi.
+- `npm run lint`: ESLint.
+- `npm run typecheck`: `next typegen` lalu `tsc --noEmit`. Typegen wajib karena tipe global `LayoutProps`/`PageProps` dihasilkan Next.
+- `npm test`: semua test Vitest (`src/**/*.test.ts`). Satu file: `npx vitest run src/lib/money.test.ts`. Satu test: tambah `-t "nama test"`.
+- Migrate dan seed: diisi di Fase 1.
+- Cek Postgres lokal: `"C:\Program Files\PostgreSQL\14\bin\pg_isready.exe" -h localhost -p 5432`.
+
+## Catatan teknis
+- Next.js 16.4 dengan `cacheComponents` dan `partialPrefetching` aktif (default scaffold). API-nya berbeda dari Next versi lama: baca docs di `node_modules/next/dist/docs/` sebelum memakai API Next (lihat AGENTS.md). Middleware di Next 16 bernama `proxy`.
+- Tailwind v4: token desain ada di `@theme` pada `src/app/globals.css`, bukan `tailwind.config`. Skala radius default v4 sudah sama dengan mockup Stitch (`rounded-lg` 8px, `rounded-xl` 12px). Utilitas tambahan: `card`, `tnum`, `icon-filled`, `font-<token>`.
+- Ikon: Material Symbols Outlined dari paket npm `material-symbols` (self-host), dipakai dengan `<span className="material-symbols-outlined">nama_ikon</span>` seperti di mockup.
+- `@types/node` ^22 diperlukan oleh Vitest 5.
