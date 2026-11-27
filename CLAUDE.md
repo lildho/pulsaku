@@ -10,7 +10,7 @@ Baca PROJECT_BRIEF.md dan PRD.md sebelum mengubah kode. PRD.md adalah sumber keb
 
 ## Status repo
 
-Fase 0 sampai 4 selesai (PRD bagian 10). Fase berikutnya: Fase 5 (riwayat).
+Fase 0 sampai 5 selesai (PRD bagian 10). Fase berikutnya: Fase 6 (admin produk dan metode pembayaran).
 
 ## Stack
 Next.js App Router + TypeScript, Tailwind, Prisma + PostgreSQL 14+ lokal (tanpa Docker), Zod, jose + bcryptjs, Recharts, Vitest. Mutasi lewat Server Actions; export CSV lewat Route Handler.
@@ -98,3 +98,10 @@ Next.js App Router + TypeScript, Tailwind, Prisma + PostgreSQL 14+ lokal (tanpa 
 - Katalog paket: query `kategori=<categoryId>`, `q`, `page`, `nomor`. Tab diambil dari kategori yang punya paket aktif. "Terlaris" = 2 paket aktif dengan transaksi PAID terbanyak.
 - Komponen pelanggan bersama di `src/components/customer/`: `PageHeading`, `NumberChoices` (radio chip nomor), `NumberSwitcher` (tiap opsi membawa `href`). Utilitas `option-tile` dan `option-tile-selected` untuk kartu pilihan.
 - Cetak invoice: varian `print:` Tailwind dan blok `@media print` di `globals.css`; navbar `print:hidden`.
+
+## Riwayat (Fase 5)
+- `/riwayat` memakai query `q` (No. Invoice), `status` (paid/pending/failed/cancelled), `jenis` (pulsa/paket), `dari`/`sampai` (`YYYY-MM-DD`, hari WIB, inklusif), `page`. Nilai tidak sah diabaikan; rentang terbalik ditukar.
+- Parser dan pembuat URL filter di `src/lib/validation/history.ts` (`parseHistoryFilter`, `historyHref`); query di `src/lib/queries/history.ts`.
+- `src/lib/date-range.ts`: `parseJakartaDay`, `nextJakartaDay`, `toJakartaDayInput`. Pakai untuk filter tanggal admin dan laporan (Fase 7, 8).
+- `ui/Pagination` (server component, prop `hrefFor`) dipakai katalog paket dan riwayat.
+- Dua empty state: belum punya transaksi sama sekali, dan filter tanpa hasil (dengan tautan Reset).

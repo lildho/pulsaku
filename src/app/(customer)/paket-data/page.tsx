@@ -3,6 +3,7 @@ import Link from "next/link";
 import { NumberSwitcher } from "@/components/customer/NumberSwitcher";
 import { PageHeading } from "@/components/customer/PageHeading";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { Pagination } from "@/components/ui/Pagination";
 import { requireCustomer } from "@/lib/auth";
 import { formatQuota } from "@/lib/format";
 import { formatRupiah } from "@/lib/money";
@@ -167,49 +168,10 @@ export default async function PackageCatalogPage({ searchParams }: PageProps<"/p
           <p className="text-body-md text-on-surface-variant">
             Menampilkan {firstShown} - {firstShown + products.length - 1} dari {total} paket data
           </p>
-          {pageCount > 1 && (
-            <nav aria-label="Halaman" className="flex items-center gap-space-xs">
-              <PageLink href={catalogHref({ ...base, page: page - 1 })} disabled={page <= 1} label="Sebelumnya" icon="chevron_left" />
-              {Array.from({ length: pageCount }, (_, i) => i + 1).map((n) => (
-                <Link
-                  key={n}
-                  href={catalogHref({ ...base, page: n })}
-                  aria-current={n === page ? "page" : undefined}
-                  className={`tnum flex h-9 min-w-9 items-center justify-center rounded-lg px-2 text-label-md ${
-                    n === page ? "bg-primary-container text-on-primary shadow-sm" : "bg-surface-container-lowest text-on-surface shadow-sm hover:bg-surface-container-low"
-                  }`}
-                >
-                  {n}
-                </Link>
-              ))}
-              <PageLink href={catalogHref({ ...base, page: page + 1 })} disabled={page >= pageCount} label="Berikutnya" icon="chevron_right" />
-            </nav>
-          )}
+          <Pagination page={page} pageCount={pageCount} hrefFor={(n) => catalogHref({ ...base, page: n })} />
         </div>
       )}
     </div>
   );
 }
 
-function PageLink({ href, disabled, label, icon }: { href: string; disabled: boolean; label: string; icon: string }) {
-  const className = "flex h-9 items-center gap-1 rounded-lg bg-surface-container-lowest px-space-sm text-label-md shadow-sm";
-  const content = (
-    <>
-      {icon === "chevron_left" && <span className="material-symbols-outlined text-[18px]" aria-hidden>{icon}</span>}
-      {label}
-      {icon === "chevron_right" && <span className="material-symbols-outlined text-[18px]" aria-hidden>{icon}</span>}
-    </>
-  );
-  if (disabled) {
-    return (
-      <span className={`${className} cursor-not-allowed text-outline`} aria-disabled>
-        {content}
-      </span>
-    );
-  }
-  return (
-    <Link href={href} className={`${className} text-on-surface hover:bg-surface-container-low`}>
-      {content}
-    </Link>
-  );
-}
