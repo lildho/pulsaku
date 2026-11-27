@@ -10,7 +10,7 @@ Baca PROJECT_BRIEF.md dan PRD.md sebelum mengubah kode. PRD.md adalah sumber keb
 
 ## Status repo
 
-Fase 0 sampai 5 selesai (PRD bagian 10). Fase berikutnya: Fase 6 (admin produk dan metode pembayaran).
+Fase 0 sampai 6 selesai (PRD bagian 10). Fase berikutnya: Fase 7 (admin transaksi dan pengguna).
 
 ## Stack
 Next.js App Router + TypeScript, Tailwind, Prisma + PostgreSQL 14+ lokal (tanpa Docker), Zod, jose + bcryptjs, Recharts, Vitest. Mutasi lewat Server Actions; export CSV lewat Route Handler.
@@ -105,3 +105,13 @@ Next.js App Router + TypeScript, Tailwind, Prisma + PostgreSQL 14+ lokal (tanpa 
 - `src/lib/date-range.ts`: `parseJakartaDay`, `nextJakartaDay`, `toJakartaDayInput`. Pakai untuk filter tanggal admin dan laporan (Fase 7, 8).
 - `ui/Pagination` (server component, prop `hrefFor`) dipakai katalog paket dan riwayat.
 - Dua empty state: belum punya transaksi sama sekali, dan filter tanpa hasil (dengan tautan Reset).
+
+## Admin produk dan metode pembayaran (Fase 6)
+- Service: `src/lib/services/product.ts` (produk dan kategori) dan `src/lib/services/payment-method.ts`. Hasil `AdminResult` = `{ ok: true } | { ok: false, message, field? }`; `field` dipetakan ke error per field. Hapus ditolak jika masih dipakai (cek `_count` di DB transaction, fallback P2003); nama duplikat lewat P2002.
+- Zod: `src/lib/validation/product.ts` (`productFormSchema` discriminated union PULSA/PAKET, `toProductData` mengosongkan field yang tidak relevan dan menyimpan kuota dalam MB), `src/lib/validation/payment-method.ts` (`idSchema` umum untuk id dari form/URL).
+- Read model admin: `src/lib/queries/admin-catalog.ts`. Daftar produk: query `jenis` (pulsa/paket), `q`, `page`, 10 per halaman; `?pesan=ditambahkan|diperbarui` untuk notifikasi setelah simpan.
+- Server Action admin di `src/app/admin/produk/actions.ts` dan `src/app/admin/metode-pembayaran/actions.ts`, semuanya `requireAdmin()` lalu `revalidatePath("/", "layout")`. Pola state `AdminFormState` = `{ ok?, message?, errors?, values? }`.
+- Mode edit: input jenis disabled sehingga tidak terkirim; action memakai jenis tersimpan (`getProductType`).
+- Komponen admin di `src/components/admin/`: `AdminHeading`, `ActiveToggle` (form submit biasa, jalan tanpa JS), `ConfirmDelete` (dialog konfirmasi + pesan penolakan dari server).
+- `ui/Modal` memakai `useId` untuk id judul, aman dipakai banyak dialog di satu halaman.
+- Uji HTTP: form produk punya `noValidate`; pakai itu sebagai penanda form, karena sidebar admin juga punya form Server Action (logout).
