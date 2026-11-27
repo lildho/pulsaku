@@ -10,7 +10,7 @@ Baca PROJECT_BRIEF.md dan PRD.md sebelum mengubah kode. PRD.md adalah sumber keb
 
 ## Status repo
 
-Belum ada kode aplikasi. Isi repo: PROJECT_BRIEF.md, PRD, dan design/. Pekerjaan dimulai dari Fase 0 (PRD bagian 10).
+Fase 0 sampai 4 selesai (PRD bagian 10). Fase berikutnya: Fase 5 (riwayat).
 
 ## Stack
 Next.js App Router + TypeScript, Tailwind, Prisma + PostgreSQL 14+ lokal (tanpa Docker), Zod, jose + bcryptjs, Recharts, Vitest. Mutasi lewat Server Actions; export CSV lewat Route Handler.
@@ -88,3 +88,13 @@ Next.js App Router + TypeScript, Tailwind, Prisma + PostgreSQL 14+ lokal (tanpa 
 - `src/lib/format.ts`: tanggal/jam WIB, `daysUntil`, `formatQuota` (MB ke GB), `percentLeft`, `initials`.
 - Komponen bersama: `ui/StatusBadge`, `ui/Modal` (native `<dialog>`, anak hanya dirender saat terbuka sehingga state form reset), `ui/EmptyState`. Utilitas `card-raised` untuk tile pelanggan.
 - Server Action profil di `src/app/(customer)/profil/actions.ts`, memakai pola state `{ ok?, message?, errors?, values? }` dan `revalidatePath("/", "layout")` agar navbar ikut diperbarui.
+
+## Transaksi (Fase 4)
+- `src/lib/services/transaction.ts`: semua fungsi menerima `invoiceNo`. Opsi `{ userId }` membatasi ke transaksi milik pelanggan; admin (Fase 7) memanggil tanpa `userId`. `payTransaction` tanpa `paymentMethodId` dipakai untuk Konfirmasi admin. Hasil berbentuk `{ ok: true } | { ok: false, message }`; konstanta `ALREADY_PROCESSED`.
+- PULSA mengunci baris PhoneNumber dengan `SELECT ... FOR UPDATE` sebelum menghitung `activeUntil`. Urutan invoice: invoice tertinggi hari itu (`nextInvoiceSeq`) + 1, retry sampai 5 kali saat P2002.
+- Test service memakai fake Prisma in-memory (`transaction.test.ts`), bukan database.
+- Server Action pembelian di `src/app/(customer)/checkout/actions.ts`: `createPurchaseAction` (dipakai beli pulsa dan modal paket), `payAction` (klik ulang yang kena "sudah diproses" diarahkan ke invoice), `cancelAction` (kembali ke `/beli-pulsa` atau `/paket-data` dengan `?nomor=`), `failAction` (hanya jika `NEXT_PUBLIC_DEMO_MODE=true`).
+- Read model: `src/lib/queries/catalog.ts`. Checkout dan invoice memakai `getCustomerTransaction(userId, invoiceNo)`; invoice milik orang lain menghasilkan 404.
+- Katalog paket: query `kategori=<categoryId>`, `q`, `page`, `nomor`. Tab diambil dari kategori yang punya paket aktif. "Terlaris" = 2 paket aktif dengan transaksi PAID terbanyak.
+- Komponen pelanggan bersama di `src/components/customer/`: `PageHeading`, `NumberChoices` (radio chip nomor), `NumberSwitcher` (tiap opsi membawa `href`). Utilitas `option-tile` dan `option-tile-selected` untuk kartu pilihan.
+- Cetak invoice: varian `print:` Tailwind dan blok `@media print` di `globals.css`; navbar `print:hidden`.

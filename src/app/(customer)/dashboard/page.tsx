@@ -7,7 +7,7 @@ import { daysUntil, formatDate, formatDateTime, formatQuota, formatTime, percent
 import { formatRupiah } from "@/lib/money";
 import { formatPhone } from "@/lib/phone";
 import { getActivePackages, getCustomerNumbers, getRecentTransactions, pickNumber } from "@/lib/queries/customer";
-import { NumberSwitcher } from "./NumberSwitcher";
+import { NumberSwitcher } from "@/components/customer/NumberSwitcher";
 
 export const metadata: Metadata = { title: "Beranda | PulsaKu" };
 
@@ -34,7 +34,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
         </div>
         {selected && (
           <NumberSwitcher
-            options={numbers.map((n) => ({ id: n.id, label: formatPhone(n.number) }))}
+            options={numbers.map((n) => ({ id: n.id, label: formatPhone(n.number), href: `/dashboard?nomor=${n.id}` }))}
             selectedId={selected.id}
           />
         )}

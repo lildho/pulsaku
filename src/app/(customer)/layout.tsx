@@ -14,7 +14,7 @@ export default async function CustomerLayout({ children }: LayoutProps<"/">) {
   return (
     <>
       <CustomerNavbar name={user.name} phone={firstNumber ? formatPhone(firstNumber.number) : null} />
-      <main className="w-full flex-1 bg-surface pt-28 md:pt-16">{children}</main>
+      <main className="w-full flex-1 bg-surface pt-28 md:pt-16 print:bg-white print:pt-0">{children}</main>
     </>
   );
 }

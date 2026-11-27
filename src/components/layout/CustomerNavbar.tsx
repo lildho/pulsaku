@@ -37,7 +37,7 @@ export function CustomerNavbar({ name, phone }: Props) {
   }, [open]);
 
   return (
-    <header className="fixed top-0 left-0 z-50 w-full bg-surface-container-lowest/90 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl">
+    <header className="fixed top-0 left-0 z-50 w-full print:hidden bg-surface-container-lowest/90 shadow-[0_1px_8px_rgba(0,0,0,0.04)] backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-margin-mobile md:px-margin">
         <div className="flex items-center gap-space-lg">
           <Link href="/dashboard" className="flex items-center gap-space-xs" aria-label="PulsaKu, ke Beranda">

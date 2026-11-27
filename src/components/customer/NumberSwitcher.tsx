@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-type Option = { id: number; label: string };
+type Option = { id: number; label: string; href: string };
 
-// FR-DASH-01: the selection lives in the query string (?nomor=<id>).
+// FR-DASH-01: the selection lives in the query string (?nomor=<id>); each
+// option carries its own href so the page can keep its other query params.
 export function NumberSwitcher({ options, selectedId }: { options: Option[]; selectedId: number }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -73,7 +74,7 @@ export function NumberSwitcher({ options, selectedId }: { options: Option[]; sel
             return (
               <Link
                 key={option.id}
-                href={`/dashboard?nomor=${option.id}`}
+                href={option.href}
                 role="option"
                 aria-selected={active}
                 onClick={() => setOpen(false)}

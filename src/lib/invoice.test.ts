@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatInvoiceNo, jakartaDateKey } from "./invoice";
+import { formatInvoiceNo, jakartaDateKey, nextInvoiceSeq } from "./invoice";
 
 describe("jakartaDateKey", () => {
   it("uses the Asia/Jakarta calendar day (UTC+7)", () => {
@@ -23,5 +23,16 @@ describe("formatInvoiceNo", () => {
     expect(() => formatInvoiceNo(date, 0)).toThrow();
     expect(() => formatInvoiceNo(date, 10000)).toThrow();
     expect(() => formatInvoiceNo(date, 1.5)).toThrow();
+  });
+});
+
+describe("nextInvoiceSeq", () => {
+  it("starts at 1 for a day without invoices", () => {
+    expect(nextInvoiceSeq(null)).toBe(1);
+  });
+
+  it("continues after the highest invoice of the day", () => {
+    expect(nextInvoiceSeq("INV-20261127-0009")).toBe(10);
+    expect(nextInvoiceSeq("INV-20261127-0123")).toBe(124);
   });
 });

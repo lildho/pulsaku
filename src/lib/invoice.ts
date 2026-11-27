@@ -27,3 +27,14 @@ export function formatInvoiceNo(date: Date, seq: number): string {
   }
   return `${invoicePrefix(date)}${String(seq).padStart(4, "0")}`;
 }
+
+/**
+ * Next per-day sequence after the highest invoice of that day, or 1 when the
+ * day has none yet. `lastInvoiceNo` must share the day's prefix.
+ */
+export function nextInvoiceSeq(lastInvoiceNo: string | null): number {
+  if (!lastInvoiceNo) return 1;
+  const seq = Number(lastInvoiceNo.slice(-4));
+  if (!Number.isInteger(seq)) throw new Error(`Nomor invoice tidak valid: ${lastInvoiceNo}`);
+  return seq + 1;
+}
