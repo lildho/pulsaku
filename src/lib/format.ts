@@ -18,6 +18,8 @@ const timeFormatter = new Intl.DateTimeFormat("id-ID", {
   hourCycle: "h23",
 });
 
+const dayMonthFormatter = new Intl.DateTimeFormat("id-ID", { timeZone: TIME_ZONE, day: "numeric", month: "short" });
+
 const monthYearFormatter = new Intl.DateTimeFormat("id-ID", {
   timeZone: TIME_ZONE,
   month: "long",
@@ -39,6 +41,11 @@ export function formatTime(date: Date): string {
 /** "30 Des 2026, 14:20" */
 export function formatDateTime(date: Date): string {
   return `${formatDate(date)}, ${formatTime(date)}`;
+}
+
+/** "30 Des" */
+export function formatDayMonth(date: Date): string {
+  return dayMonthFormatter.format(date);
 }
 
 /** "November 2026" */

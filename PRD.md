@@ -107,7 +107,7 @@ Setiap requirement punya kriteria penerimaan (KP). Kode UC merujuk ke use case d
 - FR-ADM-DASH-02 Grafik garis pendapatan 7 hari terakhir (PAID, per hari Asia/Jakarta, hari tanpa transaksi bernilai 0).
 - FR-ADM-DASH-03 Produk Terlaris: lima produk dengan jumlah transaksi PAID terbanyak.
 - FR-ADM-DASH-04 Tabel lima transaksi terbaru.
-- FR-REP-01 Laporan memfilter rentang tanggal dan hanya menghitung transaksi PAID. Menampilkan Total Pendapatan, Jumlah Transaksi Berhasil, Rata-rata per Transaksi, grafik batang pendapatan per hari, dan tabel penjualan per produk (jumlah terjual, pendapatan).
+- FR-REP-01 Laporan memfilter rentang tanggal dan hanya menghitung transaksi PAID. Menampilkan Total Pendapatan, Jumlah Transaksi Berhasil, Rata-rata per Transaksi, grafik batang pendapatan per hari, dan tabel penjualan per produk (jumlah terjual, pendapatan). Tanggal yang dipakai adalah tanggal transaksi dibuat (`createdAt`, hari Asia/Jakarta), sama dengan filter tanggal di daftar transaksi admin.
 - FR-REP-02 Tombol "Export CSV" mengunduh data tabel penjualan per produk untuk rentang yang sama lewat Route Handler yang hanya bisa diakses admin.
 
 ### 4.8 Admin: produk dan kategori (UC-12)

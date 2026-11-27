@@ -10,7 +10,7 @@ Baca PROJECT_BRIEF.md dan PRD.md sebelum mengubah kode. PRD.md adalah sumber keb
 
 ## Status repo
 
-Fase 0 sampai 7 selesai (PRD bagian 10). Fase berikutnya: Fase 8 (admin dashboard dan laporan).
+Fase 0 sampai 8 selesai (PRD bagian 10). Fase berikutnya: Fase 9 (pemolesan).
 
 ## Stack
 Next.js App Router + TypeScript, Tailwind, Prisma + PostgreSQL 14+ lokal (tanpa Docker), Zod, jose + bcryptjs, Recharts, Vitest. Mutasi lewat Server Actions; export CSV lewat Route Handler.
@@ -124,3 +124,11 @@ Next.js App Router + TypeScript, Tailwind, Prisma + PostgreSQL 14+ lokal (tanpa 
 - Ubah status: `updateTransactionStatusAction` (`op` = konfirmasi/gagal/batalkan) memanggil `payTransaction`/`failTransaction`/`cancelTransaction` tanpa `userId`. Hasil lewat `?pesan=`; `back` divalidasi `safeReturnPath` agar tidak bisa redirect ke luar.
 - `setCustomerActive` (`services/user.ts`): admin tidak bisa mengubah akunnya sendiri, hanya akun PELANGGAN.
 - Jika dev server memberi error `... is not a function` pada export yang jelas ada, cache Turbopack basi: matikan proses `next dev` (cek PID port lewat `netstat -ano`) lalu jalankan ulang.
+
+## Dashboard dan laporan (Fase 8)
+- Pendapatan selalu `sum(amount)` transaksi PAID, dikelompokkan per hari WIB dari `createdAt` (bukan `paidAt`), sama dengan filter tanggal `/admin/transaksi`.
+- Helper murni di `src/lib/report.ts`: `parseReportRange` (default 7 hari terakhir, rentang terbalik ditukar, maksimal 366 hari), `lastDays`, `thisMonth`, `reportHref`, `bucketByJakartaDay` (hari kosong bernilai 0), `toCsv` (BOM, RFC 4180, menetralkan awalan formula `= + - @`).
+- Read model: `src/lib/queries/report.ts` (`getAdminDashboard`, `getSalesReport`, `getProductSales`). Produk terlaris diurutkan jumlah PAID lalu pendapatan.
+- `/admin/laporan` memakai query `dari`/`sampai`. Export CSV: Route Handler `/admin/laporan/export?dari=&sampai=` dengan `requireAdmin()`; berisi tabel penjualan per produk plus baris Total.
+- Grafik: `components/admin/RevenueChart.tsx` (client, Recharts 3.10.1), varian `line` (dashboard) dan `bar` (laporan). Warna lewat `var(--color-*)` token.
+- `formatDayMonth` di `format.ts` untuk label "27 Nov".
