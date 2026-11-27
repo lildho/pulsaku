@@ -10,7 +10,7 @@ Baca PROJECT_BRIEF.md dan PRD.md sebelum mengubah kode. PRD.md adalah sumber keb
 
 ## Status repo
 
-Fase 0 sampai 6 selesai (PRD bagian 10). Fase berikutnya: Fase 7 (admin transaksi dan pengguna).
+Fase 0 sampai 7 selesai (PRD bagian 10). Fase berikutnya: Fase 8 (admin dashboard dan laporan).
 
 ## Stack
 Next.js App Router + TypeScript, Tailwind, Prisma + PostgreSQL 14+ lokal (tanpa Docker), Zod, jose + bcryptjs, Recharts, Vitest. Mutasi lewat Server Actions; export CSV lewat Route Handler.
@@ -115,3 +115,12 @@ Next.js App Router + TypeScript, Tailwind, Prisma + PostgreSQL 14+ lokal (tanpa 
 - Komponen admin di `src/components/admin/`: `AdminHeading`, `ActiveToggle` (form submit biasa, jalan tanpa JS), `ConfirmDelete` (dialog konfirmasi + pesan penolakan dari server).
 - `ui/Modal` memakai `useId` untuk id judul, aman dipakai banyak dialog di satu halaman.
 - Uji HTTP: form produk punya `noValidate`; pakai itu sebagai penanda form, karena sidebar admin juga punya form Server Action (logout).
+
+## Admin transaksi dan pengguna (Fase 7)
+- Filter query string: `src/lib/validation/admin.ts` (`parseAdminTransactionFilter`, `adminTransactionsHref`, `parseAdminUserFilter`, `adminUsersHref`, `safeReturnPath`). `/admin/transaksi`: `q` (invoice atau nama pelanggan), `status`, `dari`/`sampai`, `page`, `detail=<invoiceNo>`. `/admin/pengguna`: `q` (nama atau email), `page`, `detail=<userId>`. 10 per halaman.
+- Helper bersama di `src/lib/validation/history.ts`: `one`, `parseDateRange`, `parsePage`, `STATUSES`. Pakai untuk laporan Fase 8.
+- Read model: `src/lib/queries/admin.ts`. Daftar pengguna hanya role PELANGGAN.
+- Drawer detail (`components/admin/Drawer.tsx`) dirender server dari `?detail=`, ditutup lewat link; jalan tanpa JS.
+- Ubah status: `updateTransactionStatusAction` (`op` = konfirmasi/gagal/batalkan) memanggil `payTransaction`/`failTransaction`/`cancelTransaction` tanpa `userId`. Hasil lewat `?pesan=`; `back` divalidasi `safeReturnPath` agar tidak bisa redirect ke luar.
+- `setCustomerActive` (`services/user.ts`): admin tidak bisa mengubah akunnya sendiri, hanya akun PELANGGAN.
+- Jika dev server memberi error `... is not a function` pada export yang jelas ada, cache Turbopack basi: matikan proses `next dev` (cek PID port lewat `netstat -ano`) lalu jalankan ulang.

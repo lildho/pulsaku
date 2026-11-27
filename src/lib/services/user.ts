@@ -97,3 +97,16 @@ export async function changePassword(userId: number, input: ChangePasswordInput)
   });
   return { ok: true };
 }
+
+export type SetActiveResult = { ok: true } | { ok: false; message: string };
+
+/**
+ * FR-USR-02: admin toggles a customer account. An admin can never deactivate
+ * their own account, and only PELANGGAN accounts are managed here. A
+ * deactivated user's session is rejected on the next request by the DAL.
+ */
+export async function setCustomerActive(adminId: number, userId: number, isActive: boolean): Promise<SetActiveResult> {
+  if (adminId === userId) return { ok: false, message: "Anda tidak dapat menonaktifkan akun sendiri" };
+  const updated = await prisma.user.updateMany({ where: { id: userId, role: "PELANGGAN" }, data: { isActive } });
+  return updated.count === 1 ? { ok: true } : { ok: false, message: "Pengguna tidak ditemukan" };
+}

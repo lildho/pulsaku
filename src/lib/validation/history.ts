@@ -6,33 +6,27 @@ import { nextJakartaDay, parseJakartaDay } from "@/lib/date-range";
 
 export const HISTORY_PAGE_SIZE = 10;
 
-const STATUSES: TransactionStatus[] = ["PENDING", "PAID", "FAILED", "CANCELLED"];
+export const STATUSES: TransactionStatus[] = ["PENDING", "PAID", "FAILED", "CANCELLED"];
 const TYPES: Record<string, ProductType> = { pulsa: "PULSA", paket: "PAKET" };
 
-export type HistoryFilter = {
+export type HistoryFilter = DateRange & {
   status?: TransactionStatus;
   type?: ProductType;
-  /** Inclusive start (00:00 WIB of "dari"). */
-  from?: Date;
-  /** Exclusive end (00:00 WIB of the day after "sampai"). */
-  to?: Date;
-  /** Raw "dari" / "sampai" values, echoed back into the form. */
-  fromInput?: string;
-  toInput?: string;
   invoice?: string;
   page: number;
 };
 
-type Params = Record<string, string | string[] | undefined>;
+export type Params = Record<string, string | string[] | undefined>;
 
-const one = (value: string | string[] | undefined) => (typeof value === "string" ? value : undefined);
+export const one = (value: string | string[] | undefined) => (typeof value === "string" ? value : undefined);
 
-export function parseHistoryFilter(params: Params): HistoryFilter {
-  const status = one(params.status)?.toUpperCase() as TransactionStatus | undefined;
-  const type = TYPES[one(params.jenis) ?? ""];
-  const invoice = one(params.q)?.trim().toUpperCase().slice(0, 30) || undefined;
-  const page = Number(one(params.page));
+export type DateRange = { from?: Date; to?: Date; fromInput?: string; toInput?: string };
 
+/**
+ * `dari` / `sampai` ("YYYY-MM-DD", Jakarta days, inclusive) as [from, to).
+ * Invalid dates are dropped; a reversed range is swapped.
+ */
+export function parseDateRange(params: Params): DateRange {
   let fromInput = one(params.dari);
   let toInput = one(params.sampai);
   let from = parseJakartaDay(fromInput);
@@ -44,16 +38,26 @@ export function parseHistoryFilter(params: Params): HistoryFilter {
     [from, to] = [to, from];
     [fromInput, toInput] = [toInput, fromInput];
   }
+  return { from: from ?? undefined, to: to ? nextJakartaDay(to) : undefined, fromInput, toInput };
+}
+
+/** Positive integer page from the query string, 1 otherwise. */
+export function parsePage(value: string | string[] | undefined): number {
+  const page = Number(one(value));
+  return Number.isInteger(page) && page > 0 ? page : 1;
+}
+
+export function parseHistoryFilter(params: Params): HistoryFilter {
+  const status = one(params.status)?.toUpperCase() as TransactionStatus | undefined;
+  const type = TYPES[one(params.jenis) ?? ""];
+  const invoice = one(params.q)?.trim().toUpperCase().slice(0, 30) || undefined;
 
   return {
     status: status && STATUSES.includes(status) ? status : undefined,
     type,
-    from: from ?? undefined,
-    to: to ? nextJakartaDay(to) : undefined,
-    fromInput,
-    toInput,
+    ...parseDateRange(params),
     invoice,
-    page: Number.isInteger(page) && page > 0 ? page : 1,
+    page: parsePage(params.page),
   };
 }
 
