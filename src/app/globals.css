@@ -220,3 +220,87 @@
     display: none;
   }
 }
+
+/* ---- Kartu paket data: tema per kategori (halaman /paket-data) ---------- */
+/* Each theme only sets --pkg-* variables from the design tokens; the card
+   markup reads them, so a new category just needs one more utility. */
+@utility pkg-theme-harian {
+  --pkg-from: var(--color-secondary-container);
+  --pkg-to: var(--color-secondary-fixed-dim);
+  --pkg-ink: var(--color-on-secondary-fixed-variant);
+  --pkg-soft: var(--color-secondary-fixed);
+  --pkg-accent: var(--color-secondary);
+  --pkg-on-header: var(--color-on-secondary-fixed-variant);
+}
+@utility pkg-theme-mingguan {
+  --pkg-from: var(--color-tertiary);
+  --pkg-to: color-mix(in srgb, var(--color-tertiary-container) 70%, var(--color-tertiary-fixed-dim));
+  --pkg-ink: var(--color-on-tertiary-fixed-variant);
+  --pkg-soft: color-mix(in srgb, var(--color-tertiary-fixed) 45%, white);
+  --pkg-accent: var(--color-tertiary-container);
+  --pkg-on-header: var(--color-on-tertiary);
+}
+@utility pkg-theme-bulanan {
+  --pkg-from: var(--color-on-primary-fixed-variant);
+  --pkg-to: var(--color-primary-container);
+  --pkg-ink: var(--color-on-primary-fixed-variant);
+  --pkg-soft: var(--color-primary-fixed);
+  --pkg-accent: var(--color-primary-container);
+  --pkg-on-header: var(--color-on-primary);
+}
+
+@utility pkg-header {
+  background-image:
+    radial-gradient(circle at 85% 15%, rgb(255 255 255 / 0.35), transparent 45%),
+    linear-gradient(135deg, var(--pkg-from), var(--pkg-to));
+}
+@utility pkg-on-header {
+  color: var(--pkg-on-header);
+}
+@utility pkg-ink {
+  color: var(--pkg-ink);
+}
+@utility pkg-accent {
+  color: var(--pkg-accent);
+}
+@utility pkg-soft {
+  background-color: var(--pkg-soft);
+}
+@utility pkg-button {
+  background-color: var(--pkg-accent);
+  color: white;
+}
+
+@theme {
+  --animate-pkg-float: pkg-float 3.2s ease-in-out infinite;
+  --animate-pkg-wave: pkg-wave 2.8s ease-out infinite;
+  --animate-pkg-shine: pkg-shine 1.1s ease-out;
+  --animate-pkg-spin-slow: pkg-spin 14s linear infinite;
+
+  @keyframes pkg-float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-6px) rotate(-4deg); }
+  }
+  /* Signal rings that grow and fade behind the icon. */
+  @keyframes pkg-wave {
+    0% { transform: scale(0.6); opacity: 0.55; }
+    100% { transform: scale(1.9); opacity: 0; }
+  }
+  /* A light sweep across the header on hover. */
+  @keyframes pkg-shine {
+    from { transform: translateX(-120%) skewX(-20deg); }
+    to { transform: translateX(220%) skewX(-20deg); }
+  }
+  @keyframes pkg-spin {
+    to { transform: rotate(360deg); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pkg-float,
+  .animate-pkg-wave,
+  .animate-pkg-spin-slow,
+  .group:hover .group-hover\:animate-pkg-shine {
+    animation: none;
+  }
+}
