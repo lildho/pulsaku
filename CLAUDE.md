@@ -10,7 +10,7 @@ Baca PROJECT_BRIEF.md dan PRD.md sebelum mengubah kode. PRD.md adalah sumber keb
 
 ## Status repo
 
-Fase 0 sampai 8 selesai (PRD bagian 10). Fase berikutnya: Fase 9 (pemolesan).
+Fase 0 sampai 9 selesai (PRD bagian 10). Semua fase PRD selesai; fitur opsional (PRD bagian 10) hanya jika diminta.
 
 ## Stack
 Next.js App Router + TypeScript, Tailwind, Prisma + PostgreSQL 14+ lokal (tanpa Docker), Zod, jose + bcryptjs, Recharts, Vitest. Mutasi lewat Server Actions; export CSV lewat Route Handler.
@@ -132,3 +132,11 @@ Next.js App Router + TypeScript, Tailwind, Prisma + PostgreSQL 14+ lokal (tanpa 
 - `/admin/laporan` memakai query `dari`/`sampai`. Export CSV: Route Handler `/admin/laporan/export?dari=&sampai=` dengan `requireAdmin()`; berisi tabel penjualan per produk plus baris Total.
 - Grafik: `components/admin/RevenueChart.tsx` (client, Recharts 3.10.1), varian `line` (dashboard) dan `bar` (laporan). Warna lewat `var(--color-*)` token.
 - `formatDayMonth` di `format.ts` untuk label "27 Nov".
+
+## Pemolesan (Fase 9)
+- State bersama: `ui/ErrorView` (dipakai `error.tsx` pelanggan dan admin, prop `retry` dari Next 16), `ui/Skeleton` (`PageSkeleton`, `CustomerPageLoading`, `AdminPageLoading`), `app/not-found.tsx`, `app/global-error.tsx` (gaya inline karena globals.css tidak dimuat).
+- `loading.tsx` HANYA di halaman yang tidak memanggil `notFound()`. Batas loading membuat halaman di-stream sehingga 404 terkirim dengan status 200. Karena itu dashboard admin ada di `admin/(home)/` dan daftar produk di `admin/produk/(list)/` (route group, URL tidak berubah); checkout, invoice, dan edit produk tanpa loading.
+- Utilitas `no-scrollbar` untuk navbar ponsel yang bisa digeser.
+- Checklist PRD bagian 11 diuji pada build produksi dengan database kosong terpisah: 11/11 lolos, setup README dari nol berhasil.
+- Cookie sesi `secure` di produksi: klien HTTP non-browser (skrip uji) harus mengabaikan flag secure saat memakai http://localhost.
+- Dev server Turbopack kadang menyajikan modul atau CSS lama (mis. `... is not a function` pada export yang ada, utilitas Tailwind baru tidak muncul). Hentikan `next dev`, hapus `.next`, jalankan ulang.

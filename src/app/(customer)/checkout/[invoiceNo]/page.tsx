@@ -48,13 +48,13 @@ export default async function CheckoutPage({ params }: PageProps<"/checkout/[inv
           <div className="h-1.5 bg-gradient-to-r from-primary to-secondary-container" aria-hidden />
           <div className="p-space-lg">
             <div className="flex items-center justify-between gap-space-sm border-b border-surface-container pb-space-md">
-              <h2 id="ringkasan-title" className="flex items-center gap-space-xs text-headline-md font-bold text-on-surface">
+              <h2 id="ringkasan-title" className="flex items-center gap-space-xs text-headline-sm md:text-headline-md font-bold text-on-surface">
                 <span className="material-symbols-outlined text-[24px] text-primary-container" aria-hidden>
                   receipt_long
                 </span>
                 Ringkasan Pesanan
               </h2>
-              <span className="tnum rounded-lg bg-surface-container px-2 py-1 text-label-sm font-semibold text-on-surface-variant">
+              <span className="tnum shrink-0 whitespace-nowrap rounded-lg bg-surface-container px-2 py-1 text-label-sm font-semibold text-on-surface-variant">
                 {trx.invoiceNo}
               </span>
             </div>
@@ -100,7 +100,7 @@ export default async function CheckoutPage({ params }: PageProps<"/checkout/[inv
 
             <div className="mt-space-md flex items-center justify-between rounded-xl border-l-4 border-primary-container bg-surface-container-low p-space-md">
               <span className="text-label-lg text-on-surface">Total Pembayaran</span>
-              <span className="tnum text-display-lg-mobile font-extrabold text-primary-container">{formatRupiah(trx.amount)}</span>
+              <span className="tnum whitespace-nowrap text-display-lg-mobile font-extrabold text-primary-container">{formatRupiah(trx.amount)}</span>
             </div>
           </div>
         </section>

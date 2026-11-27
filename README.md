@@ -76,6 +76,21 @@ Semua harga dan kuota adalah data dummy.
 | `npm run db:reset` | Hapus semua data, terapkan ulang migrasi. Lanjutkan dengan `npm run db:seed` |
 | `npm run db:studio` | Buka Prisma Studio untuk melihat isi database |
 
+## Masalah umum
+
+- **Port 3000 sudah dipakai aplikasi lain.** Jalankan di port lain: `npm run dev -- -p 3100`, lalu buka http://localhost:3100.
+- **Perubahan kode atau tampilan tidak muncul saat `npm run dev`.** Cache pengembangan Next.js kadang tertinggal. Hentikan server (Ctrl+C), hapus folder `.next`, lalu jalankan `npm run dev` lagi.
+- **Tidak bisa login di hasil `npm start` lewat alamat selain localhost.** Cookie sesi pada mode produksi hanya dikirim lewat HTTPS, kecuali di `localhost`.
+
+## Uji coba hasil build
+
+```
+npm run build
+npm start
+```
+
+Lalu buka http://localhost:3000 dan masuk dengan akun demo di atas.
+
 ## Catatan pengiriman
 
 Saat menyalin proyek ke laptop lain, jangan sertakan `node_modules/`, `.next/`, dan `.env`. Penerima menjalankan langkah Setup di atas dengan password PostgreSQL miliknya sendiri.

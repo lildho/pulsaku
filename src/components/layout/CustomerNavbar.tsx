@@ -131,7 +131,7 @@ export function CustomerNavbar({ name, phone }: Props) {
 
       {/* Mobile: the mockup hides the menu below md, so show it as a row under the bar. */}
       <nav
-        className="flex gap-space-xs overflow-x-auto border-t border-surface-container px-margin-mobile py-space-xs md:hidden"
+        className="flex gap-space-xs no-scrollbar overflow-x-auto border-t border-surface-container px-margin-mobile py-space-xs md:hidden"
         aria-label="Menu utama"
       >
         {links.map((link) => {

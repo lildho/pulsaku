@@ -11,8 +11,8 @@ import { requireAdmin } from "@/lib/auth";
 import { formatQuota } from "@/lib/format";
 import { formatRupiah } from "@/lib/money";
 import { ADMIN_PRODUCTS_PER_PAGE, type AdminProductRow, getAdminProducts, getCategories } from "@/lib/queries/admin-catalog";
-import { deleteProductAction, toggleProductAction } from "./actions";
-import { CategoryManager } from "./CategoryManager";
+import { deleteProductAction, toggleProductAction } from "../actions";
+import { CategoryManager } from "../CategoryManager";
 
 export const metadata: Metadata = { title: "Kelola Produk | Admin PulsaKu" };
 

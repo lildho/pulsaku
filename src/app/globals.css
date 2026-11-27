@@ -212,3 +212,11 @@
     backdrop-filter: none;
   }
 }
+
+/* Horizontal scrollers (mobile navbar) stay swipeable without a visible bar. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
